@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Click.Obat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    .co-fallback-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .co-fallback-scroll::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body style="margin:0;background:#F8FAFC;color:#111111;font-family:'Inter',system-ui,-apple-system,sans-serif;">
+  <div id="root"></div>
+
+  <script>
+    (function () {
+      var shown = false;
+      function showFallbackError() {
+        if (shown) return;
+        var root = document.getElementById("root");
+        if (!root || root.childElementCount > 0) return;
+        shown = true;
+        root.innerHTML =
+          '<div style="height:100dvh;max-height:100dvh;width:100%;background:#F8FAFC;color:#111111;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;overflow:hidden;">' +
+          '<div class="co-fallback-scroll" style="background:#FFFFFF;border:2px solid #111111;border-radius:16px;box-shadow:4px 4px 0px #111111;max-width:448px;width:100%;max-height:calc(100dvh - 2rem);overflow-y:auto;padding:20px;box-sizing:border-box;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:14px;">' +
+          '<div style="display:flex;justify-content:center;">' +
+          '<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9999px;background:#FFD166;border:2px solid #111111;box-shadow:2px 2px 0px #111111;font-size:12px;font-weight:800;color:#111111;">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' +
+          '500 • Gangguan Sistem</span></div>' +
+          '<div style="width:140px;height:140px;max-height:26dvh;margin:0 auto;border-radius:16px;border:2px solid #111111;background:#F8FAFC;overflow:hidden;box-shadow:4px 4px 0px #111111;flex-shrink:0;">' +
+          '<video src="https://public-assets.content-platform.envatousercontent.com/5d2c8cac-bf99-48e2-bfcc-4c2283134435/70bbdd5d-460b-4036-9260-aa7b9700b799/downloaded-file20261126-7-95k9q2.mp4" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;align-items:center;gap:6px;">' +
+          '<h1 style="font-family:\'Plus Jakarta Sans\',system-ui,sans-serif;font-size:22px;font-weight:800;line-height:1.25;margin:0;color:#111111;">Website Sedang Mengalami Masalah</h1>' +
+          '<p style="font-size:13px;color:#475569;line-height:1.6;margin:0;text-align:center;">Website sedang mengalami masalah atau down server sementara. Silakan refresh halaman atau hubungi developer.</p>' +
+          '<div style="display:inline-block;padding:4px 12px;border-radius:12px;background:#DDF7E3;border:2px solid #111111;font-size:12px;font-weight:800;color:#111111;margin-top:2px;">Status: Server / Sistem Terkendala</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" onclick="window.location.reload()" style="flex:1;min-width:140px;padding:10px 16px;background:#52C498;border:2px solid #111111;border-radius:12px;box-shadow:3px 3px 0px #111111;font-family:\'Inter\',sans-serif;font-size:13px;font-weight:800;color:#111111;cursor:pointer;">↻ Refresh Halaman</button>' +
+          '<a href="https://wa.me/6283833606649" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:140px;padding:10px 16px;background:#FFFFFF;border:2px solid #111111;border-radius:12px;box-shadow:3px 3px 0px #111111;font-family:\'Inter\',sans-serif;font-size:13px;font-weight:800;color:#111111;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;">Hubungi Developer</a>' +
+          '</div></div></div>';
+      }
+
+      window.addEventListener("vite:preloadError", function (e) {
+        e.preventDefault();
+        showFallbackError();
+      });
+      window.addEventListener("error", function () {
+        setTimeout(showFallbackError, 50);
+      }, true);
+      window.addEventListener("unhandledrejection", function () {
+        setTimeout(showFallbackError, 50);
+      });
+      window.addEventListener("load", function () {
+        setTimeout(showFallbackError, 400);
+      });
+    })();
+  </script>
+
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
