@@ -1286,9 +1286,9 @@ const sendChatMessage = async ({
       return {
         ok: true,
         text: pickVaried([
-          "Baik Bu Apoteker, pesan suara penjelasannya sudah saya dengarkan dengan jelas. Akan saya ikuti sesuai anjuran.",
-          "Terima kasih Bu Apoteker atas pesan suaranya, aturan minum obatnya sudah saya pahami.",
-          "Pesan suaranya terdengar jelas Bu Apoteker, saya segera siapkan obat sesuai arahan tadi.",
+          "Baik Pak Apoteker, pesan suara penjelasannya sudah saya dengarkan dengan jelas. Akan saya ikuti sesuai anjuran.",
+          "Terima kasih Pak Apoteker atas pesan suaranya, aturan minum obatnya sudah saya pahami.",
+          "Pesan suaranya terdengar jelas Pak Apoteker, saya segera siapkan obat sesuai arahan tadi.",
         ]),
       };
     }
@@ -1296,9 +1296,9 @@ const sendChatMessage = async ({
       return {
         ok: true,
         text: pickVaried([
-          "Terima kasih Bu Apoteker, foto panduan obatnya sudah masuk dan terbaca jelas di layar saya.",
-          "Baik Bu Apoteker, gambar kemasannya sudah saya lihat. Apakah obat ini diminum sesudah makan?",
-          "Foto petunjuknya sudah tersimpan Bu Apoteker, sangat membantu agar tidak salah dosis.",
+          "Terima kasih Pak Apoteker, foto panduan obatnya sudah masuk dan terbaca jelas di layar saya.",
+          "Baik Pak Apoteker, gambar kemasannya sudah saya lihat. Apakah obat ini diminum sesudah makan?",
+          "Foto petunjuknya sudah tersimpan Pak Apoteker, sangat membantu agar tidak salah dosis.",
         ]),
       };
     }
@@ -1306,8 +1306,8 @@ const sendChatMessage = async ({
       return {
         ok: true,
         text: pickVaried([
-          "Iya Bu Apoteker, tenggorokan saya memang terasa perih saat menelan sejak 2 hari lalu. Saya akan perbanyak minum air hangat juga.",
-          "Baik Bu, selain minum obat saya hindari dulu makanan gorengan dan minuman dingin agar radang tenggorokannya cepat reda.",
+          "Iya Pak Apoteker, tenggorokan saya memang terasa perih saat menelan sejak 2 hari lalu. Saya akan perbanyak minum air hangat juga.",
+          "Baik Pak, selain minum obat saya hindari dulu makanan gorengan dan minuman dingin agar radang tenggorokannya cepat reda.",
         ]),
       };
     }
@@ -1315,9 +1315,9 @@ const sendChatMessage = async ({
       return {
         ok: true,
         text: pickVaried([
-          "Baik Bu Apoteker, saya catat Paracetamol 500mg diminum sesudah makan. Suhu badan saya saat ini masih sekitar 38,2°C.",
-          "Siap Bu Apoteker, saya minum Paracetamol tiap 6–8 jam bila demam masih terasa, dan tetap memantau suhu tubuh.",
-          "Mengerti Bu Apoteker, obat penurun panasnya akan saya konsumsi setelah makan agar lambung tetap nyaman.",
+          "Baik Pak Apoteker, saya catat Paracetamol 500mg diminum sesudah makan. Suhu badan saya saat ini masih sekitar 38,2°C.",
+          "Siap Pak Apoteker, saya minum Paracetamol tiap 6–8 jam bila demam masih terasa, dan tetap memantau suhu tubuh.",
+          "Mengerti Pak Apoteker, obat penurun panasnya akan saya konsumsi setelah makan agar lambung tetap nyaman.",
         ]),
       };
     }
@@ -1325,8 +1325,8 @@ const sendChatMessage = async ({
       return {
         ok: true,
         text: pickVaried([
-          "Siap Bu Apoteker, saya minum Cetirizine malam hari sebelum tidur sesuai arahan agar tidak mengganggu aktivitas.",
-          "Baik Bu, bersin dan gatal tenggorokannya biasanya muncul malam hari, jadi jadwal malam sangat pas untuk saya.",
+          "Siap Pak Apoteker, saya minum Cetirizine malam hari sebelum tidur sesuai arahan agar tidak mengganggu aktivitas.",
+          "Baik Pak, bersin dan gatal tenggorokannya biasanya muncul malam hari, jadi jadwal malam sangat pas untuk saya.",
         ]),
       };
     }
@@ -1334,8 +1334,8 @@ const sendChatMessage = async ({
       return {
         ok: true,
         text: pickVaried([
-          "Baik Bu Apoteker, kebetulan lambung saya memang mudah perih jika telat makan. Obat lambungnya saya minum 30 menit sebelum makan ya Bu.",
-          "Siap Bu, saya hindari dulu kopi dan makanan pedas sambil rutin minum obat lambung sesuai jadwal.",
+          "Baik Pak Apoteker, kebetulan lambung saya memang mudah perih jika telat makan. Obat lambungnya saya minum 30 menit sebelum makan ya Bu.",
+          "Siap Pak, saya hindari dulu kopi dan makanan pedas sambil rutin minum obat lambung sesuai jadwal.",
         ]),
       };
     }
@@ -1343,8 +1343,8 @@ const sendChatMessage = async ({
       return {
         ok: true,
         text: pickVaried([
-          "Siap Bu Apoteker, antibiotik/resepnya akan saya tebus dan habiskan tepat waktu sesuai aturan pakai.",
-          "Baik Bu, meskipun nanti demam sudah turun, antibiotiknya tetap saya habiskan sampai tuntas.",
+          "Siap Pak Apoteker, antibiotik/resepnya akan saya tebus dan habiskan tepat waktu sesuai aturan pakai.",
+          "Baik Pak, meskipun nanti demam sudah turun, antibiotiknya tetap saya habiskan sampai tuntas.",
         ]),
       };
     }
@@ -1356,8 +1356,8 @@ const sendChatMessage = async ({
       return {
         ok: true,
         text: pickVaried([
-          "Baik Bu Apoteker, alarm pengingat minum obat sudah saya aktifkan dan saya akan cukup istirahat serta minum air putih.",
-          "Siap Bu, jadwal minum obat pagi, siang, dan malam akan saya ikuti tepat waktu.",
+          "Baik Pak Apoteker, alarm pengingat minum obat sudah saya aktifkan dan saya akan cukup istirahat serta minum air putih.",
+          "Siap Pak, jadwal minum obat pagi, siang, dan malam akan saya ikuti tepat waktu.",
         ]),
       };
     }
@@ -1365,23 +1365,23 @@ const sendChatMessage = async ({
       return {
         ok: true,
         text: pickVaried([
-          "Keluhannya sudah terasa sekitar 3 hari Bu Apoteker, dan sejauh ini saya tidak memiliki riwayat alergi obat.",
-          "Tidak ada alergi obat Bu Apoteker, hanya kadang sedikit perih di lambung kalau minum obat sebelum makan.",
+          "Keluhannya sudah terasa sekitar 3 hari Pak Apoteker, dan sejauh ini saya tidak memiliki riwayat alergi obat.",
+          "Tidak ada alergi obat Pak Apoteker, hanya kadang sedikit perih di lambung kalau minum obat sebelum makan.",
         ]),
       };
     }
     if (/halo|hai|selamat|pagi|siang|sore|malam/.test(text)) {
       return {
         ok: true,
-        text: `Halo Bu Apoteker, terima kasih sudah merespons. Saya ${metadata?.patientName || "pasien"} ingin berkonsultasi mengenai ${metadata?.topic || "keluhan kesehatan saya"}.`,
+        text: `Halo Pak Apoteker, terima kasih sudah merespons. Saya ${metadata?.patientName || "pasien"} ingin berkonsultasi mengenai ${metadata?.topic || "keluhan kesehatan saya"}.`,
       };
     }
     return {
       ok: true,
       text: pickVaried([
-        "Baik Bu Apoteker, arahan dan penjelasannya sangat jelas dan membantu. Terima kasih banyak!",
-        "Siap Bu Apoteker, saya ikuti petunjuk pemakaian obatnya. Jika ada perubahan gejala akan saya kabari lagi.",
-        "Terima kasih banyak Bu Apoteker atas konsultasinya, saya merasa jauh lebih tenang sekarang.",
+        "Baik Pak Apoteker, arahan dan penjelasannya sangat jelas dan membantu. Terima kasih banyak!",
+        "Siap Pak Apoteker, saya ikuti petunjuk pemakaian obatnya. Jika ada perubahan gejala akan saya kabari lagi.",
+        "Terima kasih banyak Pak Apoteker atas konsultasinya, saya merasa jauh lebih tenang sekarang.",
       ]),
     };
   }
