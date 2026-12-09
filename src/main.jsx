@@ -4,7 +4,7 @@ import "./index.css";
 import App from "./App.jsx";
 
 // ATUR TANGGAL & JAM KEDALUWARSA DI SINI (Format: YYYY-MM-DDTHH:MM:SS)
-const EXPIRE_DATE = new Date("2026-01-01T00:00:00+07:00");
+const EXPIRE_DATE = new Date("2027-01-01T00:00:00+07:00");
 
 function RootWrapper() {
   const isExpired = new Date() > EXPIRE_DATE;
@@ -46,9 +46,10 @@ function RootWrapper() {
           </div>
           {/* Footer Info */}
           <div className="pt-2">
-            <div className="inline-block px-4 py-2 rounded-xl bg-[#52C498] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] text-xs font-bold text-[#111111]">
+            {/* <div className="inline-block px-4 py-2 rounded-xl bg-[#52C498] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] text-xs font-bold text-[#111111]">
               Stitch • Google Gemini • GitHub • Vercel
-            </div>
+            </div> */}
+            
           </div>
         </div>
       </div>
