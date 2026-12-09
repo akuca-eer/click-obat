@@ -40,8 +40,7 @@ function RootWrapper() {
           {/* Judul & Pesan */}
           <div className="space-y-2">
             <p className="text-sm text-[#334155] font-medium leading-relaxed">
-              Waktu akses pratinjau link ini udah habis nih. Gas chat Developer
-              aja kalau masih butuh akses atau info lanjutannya!
+              このリンクのプレビューアクセス期限が切れてしまいました。引き続きアクセスが必要な場合や、詳細情報が必要な場合は、開発者までご連絡ください！
             </p>
           </div>
           {/* Footer Info */}
