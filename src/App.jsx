@@ -920,14 +920,190 @@ const isHealthOrPharmacyQuestion = (rawInput) => {
 const APOTEKER_REFUSAL_MSG =
   "Maaf, saya sebagai Apoteker hanya melayani dan menjawab pertanyaan seputar kesehatan, gejala penyakit, dan penggunaan obat. Untuk pertanyaan umum di luar bidang kesehatan, saya tidak dapat menjawabnya.";
 
+const APOTEKER_SARAN_TOPIC_POOLS = [
+  {
+    keywords: ["paracetamol", "demam", "panas", "meriang", "sakit kepala", "pusing", "migrain", "suhu"],
+    replies: [
+      "Halo {name}, untuk membantu menurunkan demam dan meredakan nyeri, Paracetamol 500mg dapat diminum 1 tablet tiap 6–8 jam sesudah makan (maksimal 4 gram/hari). Jangan lupa perbanyak air putih dan pantau suhu tubuh; bila demam >3 hari atau muncul bintik merah, segera periksa ke dokter ya.",
+      "Baik {name}, silakan konsumsi Paracetamol 500mg setiap 6–8 jam bila suhu tubuh masih di atas 37,5°C, dan pastikan tidak mengonsumsi obat flu lain yang juga mengandung paracetamol agar aman bagi hati. Istirahat cukup dan kompres hangat di dahi atau lipatan tubuh juga sangat membantu.",
+      "Untuk keluhan demam/nyeri yang {name} rasakan, Paracetamol adalah pilihan paling ramah lambung. Minumlah dengan air putih yang cukup, hindari kafein berlebih, dan segera evaluasi ke fasilitas kesehatan jika demam tidak turun setelah 72 jam."
+    ]
+  },
+  {
+    keywords: ["tenggorokan", "faringitis", "radang", "nelan", "menelan", "serak", "amandel"],
+    replies: [
+      "Untuk nyeri menelan yang {name} alami, perbanyak minum air hangat dan berkumur air garam hangat 2–3 kali sehari untuk meredakan iritasi tenggorokan. Sementara hindari gorengan, makanan pedas, dan minuman dingin; Paracetamol 500mg bisa diminum bila disertai demam atau nyeri.",
+      "Halo {name}, radang tenggorokan ringan umumnya membaik dalam 3–5 hari dengan istirahat cukup, hidrasi air hangat, dan tablet hisap antiseptik. Bila muncul demam tinggi menetap atau bercak putih di amandel, sebaiknya periksakan langsung ke dokter untuk evaluasi lebih lanjut.",
+      "Baik {name}, selain minum obat sesuai anjuran, jaga kelembapan tenggorokan dengan minum air putih hangat secara berkala dan gunakan masker saat beraktivitas di luar ruangan agar tidak terpapar debu atau polusi."
+    ]
+  },
+  {
+    keywords: ["batuk", "berdahak", "kering", "obh", "pilek", "flu", "hidung", "ispa", "sesak"],
+    replies: [
+      "Untuk keluhan batuk dan pilek {name}, pastikan memilih obat sesuai jenis batuknya: ekspektoran (seperti OBH/guaifenesin) untuk batuk berdahak agar dahak mudah keluar, atau antitusif untuk batuk kering. Perbanyak air hangat, gunakan masker, dan jaga ventilasi ruangan tetap baik.",
+      "Halo {name}, di tengah cuaca yang berubah-ubah dan risiko ISPA terkini, jaga daya tahan tubuh dengan istirahat cukup, hidrasi hangat, dan konsumsi obat batuk/pilek sesuai aturan pakai. Segera ke dokter bila batuk >2 minggu atau disertai sesak napas dan nyeri dada.",
+      "Baik {name}, uap air hangat atau semprotan salin hidung bisa membantu melegakan hidung tersumbat secara alami. Hindari asap rokok dan debu, serta catat bila ada dahak berwarna kuning/hijau pekat disertai demam tinggi."
+    ]
+  },
+  {
+    keywords: ["alergi", "cetirizine", "loratadine", "gatal", "biduran", "urtikaria", "bersin", "bentol", "ruam"],
+    replies: [
+      "Untuk meredakan bersin atau gatal alergi, {name} dapat mengonsumsi Cetirizine 10mg 1x1 tablet pada malam hari sebelum tidur agar tidak mengganggu aktivitas karena efek kantuk ringan. Hindari pemicu seperti debu, suhu dingin, atau makanan pencetus alergi.",
+      "Halo {name}, antihistamin generasi kedua seperti Cetirizine 10mg cukup diminum sekali sehari. Bila keluhan gatal/biduran disertai pembengkakan di bibir, kelopak mata, atau sesak napas, segera cari pertolongan medis darurat ya.",
+      "Baik {name}, selain minum obat antialergi sesuai dosis, jaga kebersihan sprei/bantal dari tungau debu dan gunakan pelembap kulit non-parfum bila kulit terasa kering atau gatal."
+    ]
+  },
+  {
+    keywords: ["maag", "asam lambung", "gerd", "promag", "antasida", "omeprazole", "mual", "ulu hati", "kembung", "perut"],
+    replies: [
+      "Untuk keluhan maag atau asam lambung, {name} dapat mengunyah Antasida 1–2 tablet saat nyeri terasa, atau minum Omeprazole 20mg 30–60 menit sebelum makan pagi. Usahakan makan porsi kecil tapi sering dan tidak langsung berbaring minimal 2–3 jam setelah makan.",
+      "Halo {name}, agar terapi lambung bekerja optimal, hindari dulu kopi, teh pekat, makanan pedas, asam, serta gorengan berlemak. Bila nyeri ulu hati disertai muntah berulang atau BAB berwarna hitam, segera konsultasikan ke dokter.",
+      "Baik {name}, biasakan jadwal makan teratur dan kelola stres dengan baik karena keduanya sangat memengaruhi produksi asam lambung. Obat lambung seperti Omeprazole paling efektif diminum sebelum sarapan."
+    ]
+  },
+  {
+    keywords: ["amoxicillin", "antibiotik", "infeksi", "bakteri", "kebal", "resistensi", "resep"],
+    replies: [
+      "Untuk antibiotik resep seperti Amoxicillin, {name} wajib meminumnya teratur tiap 8 jam (3x1 hari) sesudah makan dan menghabiskannya sampai tuntas meski gejala sudah membaik. Langkah ini penting untuk mencegah resistensi bakteri (kebal antibiotik) sesuai kampanye kesehatan terkini.",
+      "Halo {name}, pastikan antibiotik diminum tepat waktu dan tidak dihentikan sepihak atau dibagi ke orang lain. Jika muncul ruam gatal atau sesak setelah minum obat, segera hentikan dan hubungi apoteker atau dokter.",
+      "Baik {name}, antibiotik hanya bekerja untuk infeksi bakteri dan bukan virus flu biasa. Simpan di tempat sejuk dan kering, serta beri jeda 2 jam bila Anda juga mengonsumsi suplemen mineral atau antasida."
+    ]
+  },
+  {
+    keywords: ["hipertensi", "darah tinggi", "amlodipine", "tensi", "tekanan darah", "kolesterol", "simvastatin", "diabetes", "gula darah", "metformin"],
+    replies: [
+      "Untuk menjaga tekanan darah dan metabolisme tetap stabil, {name} perlu minum obat rutin di jam yang sama setiap hari: Amlodipine paling baik pagi hari, Metformin bersama/sesudah makan, dan Simvastatin malam hari sebelum tidur. Jangan menghentikan obat mendadak meski tidak ada keluhan pusing.",
+      "Halo {name}, kepatuhan minum obat kronis dan pemantauan tensi/gula darah mandiri secara berkala sangat penting untuk mencegah komplikasi jantung dan pembuluh darah. Imbangi dengan kurangi garam, gula, dan lemak jenuh serta aktivitas fisik ringan 30 menit sehari.",
+      "Baik {name}, silakan aktifkan pengingat jadwal obat di aplikasi agar tidak ada dosis yang terlewat. Bila suatu hari lupa minum obat, segera minum saat ingat—namun jangan menggandakan dosis di jadwal berikutnya."
+    ]
+  },
+  {
+    keywords: ["asam urat", "gout", "allopurinol", "otot", "kram", "pegal", "keseleo", "memar", "sendi", "nyeri"],
+    replies: [
+      "Untuk keluhan sendi atau asam urat, {name} disarankan memperbanyak minum air putih minimal 2 liter sehari dan membatasi jeroan, emping, serta seafood tinggi purin. Perlu diingat, obat penurun asam urat seperti Allopurinol tidak dimulai mendadak saat serangan nyeri akut tanpa arahan dokter.",
+      "Halo {name}, bila nyeri berasal dari otot kaku atau keseleo baru (<48 jam), gunakan kompres dingin terbungkus kain selama 15 menit dan istirahatkan area tersebut. Gel pereda nyeri oles atau Paracetamol dapat membantu meredakan rasa tidak nyaman.",
+      "Baik {name}, hindari memijat keras bagian sendi yang sedang bengkak/meradang. Jika nyeri sendi disertai kemerahan hebat, bengkak panas, dan demam, sebaiknya segera periksa ke dokter."
+    ]
+  },
+  {
+    keywords: ["diare", "mencret", "oralit", "dehidrasi", "muntah", "sembelit", "konstipasi", "pencernaan", "bab"],
+    replies: [
+      "Untuk mengatasi diare, langkah utama yang perlu {name} lakukan adalah minum larutan Oralit sedikit demi sedikit setiap kali BAB cair guna mencegah dehidrasi, ditambah konsumsi makanan lunak rendah serat. Segera ke dokter bila diare >2 hari, demam tinggi, atau tinja berdarah.",
+      "Halo {name}, bila keluhannya susah BAB/sembelit, tingkatkan asupan air putih minimal 2 liter sehari serta perbanyak buah berserat seperti pepaya dan sayur hijau. Obat pencahar sebaiknya hanya dipakai jangka pendek.",
+      "Baik {name}, menjaga kebersihan tangan sebelum makan dan mengonsumsi probiotik (seperti yogurt atau suplemen probiotik) dapat membantu memulihkan keseimbangan flora usus lebih cepat."
+    ]
+  },
+  {
+    keywords: ["vitamin", "imun", "enervon", "kalsium", "neurobion", "kesemutan", "anemia", "kurang darah", "zat besi", "tambah darah"],
+    replies: [
+      "Suplemen vitamin seperti Vitamin C, Vitamin D3, atau Vitamin B1-B6-B12 (Neurobion) paling baik {name} konsumsi sesudah makan pagi/siang agar penyerapannya optimal dan nyaman di lambung. Imbangi dengan pola makan gizi seimbang dan tidur cukup 7–8 jam.",
+      "Halo {name}, khusus untuk tablet tambah darah (zat besi), minumlah dengan air putih atau jus jeruk (Vitamin C) agar penyerapannya maksimal, dan beri jeda minimal 2 jam dari teh, kopi, atau susu karena dapat menghambat penyerapan zat besi.",
+      "Baik {name}, konsumsi suplemen harian sebaiknya sesuai Angka Kecukupan Gizi (AKG) pada kemasan dan diimbangi minum air putih yang cukup agar tetap aman bagi fungsi ginjal."
+    ]
+  },
+  {
+    keywords: ["hamil", "menyusui", "ibu hamil", "bayi", "anak", "balita"],
+    replies: [
+      "Untuk ibu hamil, menyusui, maupun anak-anak, pemilihan dan dosis obat harus ekstra hati-hati. Boleh informasikan berapa usia kehamilan atau usia serta berat badan anak saat ini agar saya bisa memastikan pilihan terapi yang paling aman untuk {name}?",
+      "Halo {name}, selama masa kehamilan dan menyusui, Paracetamol umumnya menjadi pilihan penurun demam/nyeri yang lebih aman dibandingkan golongan NSAID, sementara dosis antihistamin seperti Cetirizine perlu disesuaikan dengan pengawasan tenaga medis.",
+      "Baik {name}, hindari memberikan obat dewasa yang dibelah untuk anak atau mengonsumsi obat bebas tanpa mengecek kategori keamanan kehamilan/menyusui bersama apoteker terlebih dahulu."
+    ]
+  },
+  {
+    keywords: ["mata", "jerawat", "kulit", "sariawan", "luka", "tidur", "insomnia", "begadang"],
+    replies: [
+      "Untuk perawatan keluhan ringan tersebut, {name} dapat menggunakan produk topikal atau tetes pelembap sesuai indikasi (misalnya artificial tears tanpa pengawet untuk mata kering, atau gel antiseptik/salicylic acid tipis untuk kulit). Hindari penggunaan salep/tetes mengandung steroid tanpa resep dokter.",
+      "Halo {name}, bila keluhan berkaitan dengan kualitas tidur atau kelelahan, terapkan sleep hygiene: jadwalkan jam tidur konsisten, redupkan layar gawai 1 jam sebelum tidur, dan hindari kafein setelah pukul 15.00 WIB.",
+      "Baik {name}, jaga selalu kebersihan area yang dikeluhkan dan pantau perkembangan gejalanya dalam 2–3 hari; bila memburuk atau muncul tanda infeksi (nanah, nyeri hebat, pandangan kabur), segera periksakan ke dokter."
+    ]
+  }
+];
+
+const APOTEKER_CURRENT_HEALTH_TEMPLATES = [
+  "Halo {name}, terkait keluhan {topic}, pastikan obat yang dikonsumsi memiliki izin edar BPOM (terapkan Cek KLIK: Kemasan, Label, Izin edar, Kedaluwarsa) dan ikuti prinsip DAGUSIBU agar terapi berjalan aman serta efektif.",
+  "Baik {name}, untuk mendukung pemulihan {topic}, terapkan pola hidup bersih dan sehat, cukupi kebutuhan cairan harian minimal 8 gelas air putih, serta aktifkan pengingat jadwal minum obat agar dosis tidak terlewat.",
+  "Halo {name}, di tengah kondisi cuaca dan tren infeksi saluran napas saat ini, jaga imunitas dengan tidur 7–8 jam per malam, asupan gizi seimbang, serta gunakan masker bila berada di tempat ramai selama keluhan {topic} masih berlangsung.",
+  "Baik {name}, simpan seluruh obat di tempat sejuk dan kering (<30°C) jauh dari jangkauan anak-anak, dan segera konsultasikan kembali ke Apoteker atau dokter bila keluhan {topic} tidak membaik dalam 3 hari atau muncul gejala baru."
+];
+
+const buildApotekerSaranTemplate = ({
+  patientName = "",
+  age = 30,
+  topic = "",
+  soapNote = "",
+  lastPatientMsg = "",
+  excludeTexts = []
+}) => {
+  const cleanName = (patientName || "").trim();
+  const firstName = cleanName ? cleanName.split(/\s+/)[0] : "";
+  const greetingName = firstName
+    ? Number(age) >= 40
+      ? `Pak/Bu ${firstName}`
+      : `Kak ${firstName}`
+    : "Anda";
+  const cleanTopic = (topic || "keluhan kesehatan Anda").trim();
+  const combined = `${topic} ${soapNote} ${lastPatientMsg}`.toLowerCase();
+  const msgLower = (lastPatientMsg || "").toLowerCase();
+
+  const candidates = [];
+
+  // 1. Cek respons spesifik terhadap pesan terakhir pasien (follow-up nyambung)
+  if (/terima kasih|makasih|makasi|siap|mengerti|paham|jelas|baik bu|baik pak|noted|oke/.test(msgLower) && msgLower.length < 120) {
+    candidates.push(
+      `Sama-sama ${greetingName}, senang bisa membantu. Tetap ikuti aturan minum obat untuk ${cleanTopic} secara teratur, cukupi minum air putih, dan jangan ragu menghubungi kami kembali bila ada keluhan baru atau gejala belum membaik dalam 3 hari.`,
+      `Baik ${greetingName}, terima kasih sudah berkonsultasi di Click.Obat. Jangan lupa aktifkan alarm pengingat jadwal minum obat Anda serta simpan obat sesuai petunjuk kemasan agar khasiatnya tetap terjaga.`
+    );
+  }
+  if (/tidak ada alergi|tidak alergi|nggak alergi|ga alergi|tidak sesak|belum membaik|sudah \d+ hari|berapa dosis|saran dosis/.test(msgLower)) {
+    candidates.push(
+      `Terima kasih informasinya ${greetingName}. Karena tidak ada riwayat alergi obat yang dilaporkan, terapi untuk ${cleanTopic} dapat dilanjutkan sesuai dosis anjuran sesudah makan sambil memantau perkembangan gejala dalam 2–3 hari ke depan.`
+    );
+  }
+  if (/efek samping|bahaya|aman|interaksi|jadwal|jam berapa|sebelum makan|sesudah makan/.test(msgLower)) {
+    candidates.push(
+      `Pertanyaan yang sangat baik ${greetingName}. Untuk keamanan terapi ${cleanTopic}, perhatikan jeda minum obat terhadap makanan (sesudah/sebelum makan) dan beri jarak minimal 2 jam bila mengonsumsi suplemen mineral atau antasida agar tidak terjadi interaksi obat.`
+    );
+  }
+
+  // 2. Cocokkan dengan pool topik klinis terverifikasi
+  const scoredPools = APOTEKER_SARAN_TOPIC_POOLS.map((pool) => ({
+    pool,
+    score: pool.keywords.reduce((acc, kw) => (combined.includes(kw) ? acc + kw.length : acc), 0)
+  }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  for (const item of scoredPools.slice(0, 2)) {
+    for (const tpl of item.pool.replies) {
+      candidates.push(tpl.replace(/\{name\}/g, greetingName));
+    }
+  }
+
+  // 3. Tambahkan template edukasi kesehatan terkini (selalu relevan & kontekstual)
+  for (const tpl of APOTEKER_CURRENT_HEALTH_TEMPLATES) {
+    candidates.push(
+      tpl.replace(/\{name\}/g, greetingName).replace(/\{topic\}/g, cleanTopic)
+    );
+  }
+
+  const excluded = new Set((excludeTexts || []).filter(Boolean).map((t) => t.trim()));
+  const fresh = candidates.filter((c) => !excluded.has(c.trim()));
+  const finalPool = fresh.length > 0 ? fresh : candidates;
+  return finalPool[Math.floor(Math.random() * finalPool.length)];
+};
+
 const fetchInternetHealthFact = async (
   rawInput,
   isApoteker,
   chatHistory = [],
+  saranMeta = null,
 ) => {
   const raw = (rawInput || "").trim();
 
-  if (isApoteker && !isHealthOrPharmacyQuestion(raw)) {
+  const combinedHealthCheck = saranMeta
+    ? `${saranMeta.topic || ""} ${saranMeta.soapNote || ""} ${saranMeta.lastPatientMsg || raw}`
+    : raw;
+  if (isApoteker && !isHealthOrPharmacyQuestion(combinedHealthCheck)) {
     return APOTEKER_REFUSAL_MSG;
   }
 
@@ -979,8 +1155,20 @@ const fetchInternetHealthFact = async (
     }
   } catch {}
 
-  if (isApoteker && !isHealthOrPharmacyQuestion(raw)) {
+  if (isApoteker && !isHealthOrPharmacyQuestion(combinedHealthCheck)) {
     return APOTEKER_REFUSAL_MSG;
+  }
+
+  // Jika mode Saran AI Apoteker dan AI internet gagal/lambat, langsung gunakan template acak klinis & kesehatan terkini yang nyambung
+  if (saranMeta) {
+    return buildApotekerSaranTemplate({
+      patientName: saranMeta.patientName,
+      age: saranMeta.age,
+      topic: saranMeta.topic,
+      soapNote: saranMeta.soapNote,
+      lastPatientMsg: saranMeta.lastPatientMsg || raw,
+      excludeTexts: saranMeta.excludeTexts || [],
+    });
   }
 
   // 2. Ekstrak kata kunci inti medis untuk pencarian Wikipedia (ID -> EN) & Wikidata
@@ -1202,6 +1390,7 @@ const sendChatMessage = async ({
     raw,
     resolvedMode === "apoteker",
     chatHistory,
+    metadata?.portal === "apoteker-saran" ? metadata : null,
   );
   return { ok: true, text: factualAnswer };
 };
@@ -15072,11 +15261,19 @@ function ApotekerPortal({
                                 .reverse()
                                 .find((m) => m.sender === "patient")?.text ||
                               selectedCons.topic;
-                            if (!isHealthOrPharmacyQuestion(lastPatientMsg)) {
+                            const lastApotekerMsg =
+                              [...(selectedCons.messages || [])]
+                                .reverse()
+                                .find((m) => m.sender === "apoteker")?.text ||
+                              "";
+                            const hasHealthContext = isHealthOrPharmacyQuestion(
+                              `${selectedCons.topic || ""} ${selectedCons.soapNote || ""} ${lastPatientMsg}`,
+                            );
+                            if (!hasHealthContext) {
                               setReplyText(APOTEKER_REFUSAL_MSG);
                               return;
                             }
-                            const clinicalPrompt = `Pasien ${selectedCons.patientName} (${selectedCons.age || 30} thn), keluhan utama: ${selectedCons.topic}. Catatan SOAP: ${selectedCons.soapNote || "-"}. Pertanyaan kesehatan pasien: "${lastPatientMsg}". Berikan saran jawaban apoteker HANYA seputar kesehatan dan penggunaan obat secara akurat dan empatik.`;
+                            const clinicalPrompt = `Pasien ${selectedCons.patientName} (${selectedCons.age || 30} thn), keluhan utama: ${selectedCons.topic}. Catatan SOAP: ${selectedCons.soapNote || "-"}. Pesan terakhir pasien: "${lastPatientMsg}". Berikan saran jawaban apoteker yang nyambung dengan percakapan, akurat, empatik, dan seputar kesehatan/obat terkini dalam 2-3 kalimat.`;
                             setAiSuggestLoading(true);
                             try {
                               const res = await sendChatMessage({
@@ -15089,6 +15286,8 @@ function ApotekerPortal({
                                   age: selectedCons.age,
                                   topic: selectedCons.topic,
                                   soapNote: selectedCons.soapNote,
+                                  lastPatientMsg,
+                                  excludeTexts: [replyText, lastApotekerMsg],
                                 },
                               });
                               setReplyText(res.text);
