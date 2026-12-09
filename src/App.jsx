@@ -6895,7 +6895,7 @@ function AppInner() {
     setCurrentUser(null);
     setPortal("guest");
     showToast(
-      "Anda telah keluar dari Panel Apoteker. Perubahan tersimpan selama 1 hari.",
+      "Anda telah keluar dari Panel Apoteker.",
     );
   };
 
@@ -6907,7 +6907,7 @@ function AppInner() {
     setCurrentUser(null);
     setPortal("guest");
     showToast(
-      "Anda telah keluar dari Panel Super Admin. Perubahan tersimpan selama 1 hari.",
+      "Anda telah keluar dari Panel Super Admin.",
     );
   };
 
