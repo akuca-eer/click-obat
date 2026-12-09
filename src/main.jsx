@@ -4,7 +4,7 @@ import "./index.css";
 import App from "./App.jsx";
 
 // ATUR TANGGAL & JAM KEDALUWARSA DI SINI (Format: YYYY-MM-DDTHH:MM:SS)
-const EXPIRE_DATE = new Date("2027-01-01T00:00:00+07:00");
+const EXPIRE_DATE = new Date("2026-01-01T00:00:00+07:00");
 
 function RootWrapper() {
   const isExpired = new Date() > EXPIRE_DATE;
